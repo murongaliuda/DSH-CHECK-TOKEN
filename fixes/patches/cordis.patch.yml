@@ -1,0 +1,20 @@
+- insert:
+    # discipline-hub 协作中枢（必须最先加载）
+    - id: discipline-hub
+      name: 'file:///C:/Users/xxyy/.dsh/plugins/discipline-hub.mjs'
+    # 纪律插件子板（8 个）
+    - id: discipline-board
+      name: 'cordis:include'
+      config:
+        path: 'file:///C:/Users/xxyy/.dsh/discipline-board.cordis.yml'
+        enableLogs: true
+    # 功能层子板（fast_locate / env_check）
+    - id: tools-board
+      name: 'cordis:include'
+      config:
+        path: 'file:///C:/Users/xxyy/.dsh/tools-board.cordis.yml'
+        enableLogs: true
+
+# dsh-skin 旧机制已废弃：皮肤改由 @linxin666/dsh-client-ui-skin-center 在 GUI 内
+# 统一管理，不再通过 cordis.patch.yml 强制插入。活跃皮肤在页面「皮肤中心」里
+# 一键切换（原子生效，无需重启、无需改本文件）。故原 managed block 整段移除。
