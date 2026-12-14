@@ -24,6 +24,7 @@
 | `lib/index.js` | 宿主端（Node）：余额接口、平台用量接口（含本地计数兜底与持久化）、`/api/account-balance` 与 `/api/account-stats` 路由 |
 | `lib/client.js` | 浏览器端（web 插件 bundle）：注入 `shell.overlay` 槽位，渲染可拖动/可缩放徽章与自适应详情面板 |
 | `install.ps1` | 一键安装脚本（建链接、登记依赖、写 patch 条目），幂等可重复运行 |
+| `fixes/` | DSH 启动 YAML BOM 与会话格式 v4 source kind 迁移修复工具（v1.0.3 新增） |
 
 ## 工作原理
 
@@ -128,6 +129,7 @@
 
 ## 版本记录
 
+- **v1.0.3**：新增 `fixes/` 修复包——清除 cordis YAML 的 UTF-8 BOM（修复 `Unexpected scalar at node end` 启动崩溃）；把 v3 `kind: "plugin"` 消息来源迁移为 v4 producer-owned `plugin:<name>`（修复 `format v4 message requires a producer-owned source kind`）；附备份、校验与会话日志扫描工具
 - **v1.02**：详情面板自适应上下弹出；今日请求数/Tokens 接入平台官方用量接口（`by_api_key/amount`），含本地兜底与来源标注；平台令牌支持；免重启调参配置
 - **v1.01**：单击打开今日用量面板（本地计数）、五级字号、可拖动
 - **v1.00**：浮动余额徽章（原 dsh-plugin-balance，因与 npm 同名包冲突改名）
